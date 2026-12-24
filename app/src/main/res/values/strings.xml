@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">Miau Tarefas</string>
+    <string name="developer_credit">Desenvolvido por: Clara Cavalcante</string>
+    <string name="browser_hint">O painel abre no navegador seguro do celular. Sua conta, permissões e avisos continuam no navegador.</string>
+    <string name="open_panel">Reabrir painel</string>
+    <string name="open_browser">Abrir no navegador</string>
+    <string name="browser_missing">Não consegui abrir o painel. Verifique se há um navegador instalado e tente novamente.</string>
+</resources>

@@ -1,0 +1,10 @@
+<resources>
+    <style name="Theme.MiauTarefas" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/miau_background</item>
+        <item name="android:colorAccent">@color/miau_accent</item>
+        <item name="android:statusBarColor">@color/miau_background</item>
+        <item name="android:navigationBarColor">@color/miau_background</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+</resources>

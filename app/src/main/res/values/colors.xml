@@ -1,0 +1,5 @@
+<resources>
+    <color name="miau_background">#FFF8FC</color>
+    <color name="miau_text">#382640</color>
+    <color name="miau_accent">#74518E</color>
+</resources>
