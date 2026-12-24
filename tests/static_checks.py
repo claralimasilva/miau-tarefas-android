@@ -50,6 +50,28 @@ class LauncherContract(unittest.TestCase):
             self.assertEqual({c.get('name') for c in colors},
                              {'miau_background', 'miau_text', 'miau_accent'})
 
+    def test_navigation_bar_only_uses_api27_attribute_in_qualified_resources(self):
+        def style(config):
+            return {
+                item.get('name'): item.text
+                for item in ET.parse(SRC / 'res' / config / 'styles.xml')
+                .getroot().findall('style/item')
+            }
+
+        day26, night26 = style('values'), style('values-night')
+        day27, night27 = style('values-v27'), style('values-night-v27')
+        attr = 'android:windowLightNavigationBar'
+        self.assertNotIn(attr, day26)
+        self.assertNotIn(attr, night26)
+        self.assertEqual(day27[attr], 'true')
+        self.assertEqual(night27[attr], 'false')
+        # API 26 only supports light navigation glyphs: keep the background dark.
+        self.assertEqual(day26['android:navigationBarColor'], '#382640')
+        self.assertEqual(night26['android:navigationBarColor'], '@color/miau_background')
+        for theme in (day27, night27):
+            self.assertEqual(theme['android:navigationBarColor'], '@color/miau_background')
+            self.assertEqual(theme['android:windowBackground'], '@color/miau_background')
+
     def test_build_contract_no_signing_secret(self):
         s = (ROOT/'app/build.gradle').read_text()
         self.assertIn('minSdk 26', s)
